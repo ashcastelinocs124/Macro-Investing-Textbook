@@ -55,4 +55,7 @@ export default defineConfig({
 		}),
 		react(),
 	],
+	// Charts load Plot only inside client:visible islands, so Vite's start-up scan misses it and pre-bundles it late.
+	// Any later re-bundle (a config or lockfile change) then leaves the old copy behind and charts fail with "504 Outdated Optimize Dep".
+	vite: { optimizeDeps: { include: ['@observablehq/plot'] } },
 });
