@@ -1,0 +1,66 @@
+---
+title: Stocks
+description: "Owning part of a company: how stocks pay, the 11 sectors and their macro exposure, where AI fits, and how stocks behave through the business cycle."
+draft: false
+sidebar:
+  order: 1
+---
+import AssetCycleTable from '../../../../components/AssetCycleTable.astro';
+import SectorCards from '../../../../components/SectorCards.astro';
+import Chart from '../../../../components/Chart.tsx';
+import nasdaq from '../../../../data/NASDAQCOM.json';
+import usrec from '../../../../data/USREC.json';
+import { since, recessionRanges } from '../../../../lib/series.js';
+
+export const FROM = '2000-01-01';
+export const recessions = recessionRanges(since(usrec.points, FROM));
+
+## What it is
+
+A stock is a share in a company. Buying one means buying "ownership shares in a company—also known as equity shares" ([FINRA](https://www.finra.org/investors/investing/investment-products/stocks)).
+
+## How investors earn, and the risk
+
+There are two ways to earn from a stock ([FINRA](https://www.finra.org/investors/investing/investment-products/stocks)):
+
+- **Dividends.** Profitable companies can pay part of their earnings to shareholders. They can also cut or stop the payments.
+- **Price gains.** If the price rises, you can sell at a profit. If it falls, you take a loss.
+
+Prices move with what investors expect companies to earn, and they "can go down, sometimes quite dramatically" ([FINRA](https://www.finra.org/investors/investing/investment-products/stocks)). Of the three major asset classes, stocks "have historically had the greatest risk and highest returns" ([SEC](https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm)).
+
+## The 11 sectors and their macro exposure
+
+Stock markets are split into 11 sectors under the Global Industry Classification Standard ([MSCI](https://www.msci.com/our-solutions/indexes/gics)). Each is exposed to different macro forces: how fast the economy grows, interest rates, inflation, commodity prices and demand abroad. Fidelity groups the sectors by how they have behaved through the business cycle, from the interest-rate sensitive ones that led early on to the **[defensive](/Macro-Investing-Textbook/glossary/#defensive-sector)** ones people keep buying in a recession ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fixed-income/Business_Cycle_Sector_Approach.pdf)).
+
+<SectorCards />
+
+**AI.** The chipmakers behind the AI boom belong to the semiconductors industry group, inside the information technology sector ([S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/documents/education/education-global-sector-primer-series-information-technology.pdf)). So AI stocks are technology stocks, and whatever drives that sector drives them too.
+
+## Through the business cycle
+
+<AssetCycleTable asset="stocks" />
+
+Fidelity calls stocks "economically sensitive" ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fidelity/PAS-business-cycle.pdf)). Company profits rise and fall with the economy, so stocks have averaged over 20% a year in the early phase, about 14% in the mid phase, about 5% in the late phase and about −15% in recessions ([Fidelity](https://www.fidelity.com/viewpoints/investing-ideas/sector-investing-business-cycle)).
+
+**The sectors take turns** ([Fidelity](https://www.fidelity.com/viewpoints/investing-ideas/sector-investing-business-cycle)):
+
+- **Early:** consumer discretionary, financials and real estate led. Consumer discretionary beat the market in every early cycle since 1962.
+- **Mid:** information technology led, especially makers of semiconductors and hardware. No sector beat the market more than half the time in this phase.
+- **Late:** energy and utilities led.
+- **Recession:** defensive sectors (consumer staples, utilities and health care) held up. Financials, industrials, information technology and real estate lagged.
+
+**AI through the cycle.** Because AI chipmakers sit in information technology, they have followed its pattern: leading in the middle of the cycle and lagging in recessions. They are also sensitive to interest rates. A common explanation is that higher rates make profits expected far in the future worth less today, and much of a fast-growing tech company's value rests on those future profits.
+
+<Chart client:visible title="The tech-heavy Nasdaq Composite since 2000" units="Index" xLabel="Year" source="Nasdaq via FRED; recessions: NBER" asOf={nasdaq.as_of}
+  note="Monthly average. Shaded: US recessions, and the Fed's rate rises from March 2022 to July 2023."
+  lines={[{ label: 'Nasdaq Composite', points: since(nasdaq.points, FROM) }]}
+  ranges={[...recessions, { from: '2022-03-16', to: '2023-07-26', label: 'Rate rises' }]} />
+
+The Nasdaq's monthly average fell 48% from October 2007 to March 2009, and 17% from February to March 2020. In 2022 it fell about 31% between November 2021 and December 2022 with no recession at all, as the Fed raised rates fast (see [Chapter 4](/Macro-Investing-Textbook/part-2-policy/04-central-banks/)).
+
+## Key takeaways
+
+- A stock is **part-ownership of a company**. You earn through **dividends** and **price gains**, and stocks have had the highest returns and the most risk of the major asset classes.
+- The market has **11 sectors**, each exposed to different macro forces. Consumer discretionary, financials and real estate are **rate-sensitive**; industrials, technology and materials need a **growing economy**; energy rises with **inflation**; and **defensive** sectors (staples, health care, utilities) hold up in recessions.
+- Stocks did best **early** in the cycle and worst in **recessions**, and the leading sectors rotate from phase to phase.
+- **AI chipmakers are technology stocks**: they led mid-cycle, lagged in recessions, and fell hard when rates rose in 2022.

@@ -1,0 +1,44 @@
+---
+title: Cash
+description: "Savings, Treasury bills and money market funds: what cash earns, why inflation is its main risk, and how it behaves through the business cycle."
+draft: false
+sidebar:
+  order: 3
+---
+import AssetCycleTable from '../../../../components/AssetCycleTable.astro';
+import Chart from '../../../../components/Chart.tsx';
+import fedfunds from '../../../../data/FEDFUNDS.json';
+import usrec from '../../../../data/USREC.json';
+import { since, recessionRanges } from '../../../../lib/series.js';
+
+export const FROM = '2000-01-01';
+export const recessions = recessionRanges(since(usrec.points, FROM));
+
+## What it is
+
+For an investor, cash means savings deposits, certificates of deposit, Treasury bills, money market deposit accounts and money market funds ([SEC](https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm)). It earns roughly the central bank's interest rate (see [Chapter 4](/Macro-Investing-Textbook/part-2-policy/04-central-banks/)).
+
+## The main risk: inflation
+
+Cash equivalents are "the safest investments, but offer the lowest return" of the three major asset classes, and "the principal concern for investors investing in cash equivalents is inflation risk" ([SEC](https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm)). If prices rise faster than the interest cash earns, it buys less each year.
+
+That happened in 2022. In June 2022 consumer prices were about 9% higher than a year earlier ([Chapter 2](/Macro-Investing-Textbook/part-1-economy/02-growth-inflation-cycle/)), while the Fed's rate averaged about 1.2% that month (chart below). Money left in cash lost buying power.
+
+## Through the business cycle
+
+<AssetCycleTable asset="cash" />
+
+Because cash earns roughly the central bank's rate, it earned the least early in the cycle, when rates are low, and more as the central bank raised rates later on. In recessions, cash kept a positive return while stocks fell ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fidelity/PAS-business-cycle.pdf)). Its weakness comes afterwards: when the central bank cuts rates, what cash earns falls with them.
+
+<Chart client:visible title="What cash earns: the federal funds rate since 2000" units="%" xLabel="Year" source="Federal Reserve via FRED; recessions: NBER" asOf={fedfunds.as_of}
+  note="Monthly average of the effective federal funds rate. Shaded: US recessions."
+  lines={[{ label: 'Federal funds rate', points: since(fedfunds.points, FROM) }]}
+  ranges={recessions} />
+
+The Fed cut from 5.26% in July 2007 to 0.16% in December 2008, and from 1.58% in February 2020 to 0.05% in April 2020. Each time, what cash earned fell close to zero just as the next recovery began.
+
+## Key takeaways
+
+- Cash means **savings, Treasury bills and money market funds**, and it earns roughly the **central bank's rate**.
+- It is the **safest** asset class but has the **lowest return**, and **inflation** is its main danger, as in 2022.
+- Cash **held up in recessions**, then earned little once rates were cut.

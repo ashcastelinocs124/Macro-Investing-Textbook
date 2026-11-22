@@ -1,0 +1,53 @@
+---
+title: Commodities
+description: "Oil, metals and farm goods: how investors own commodities, why prices swing, and how commodities behave through the business cycle."
+draft: false
+sidebar:
+  order: 4
+---
+import AssetCycleTable from '../../../../components/AssetCycleTable.astro';
+import Chart from '../../../../components/Chart.tsx';
+import oil from '../../../../data/MCOILWTICO.json';
+import usrec from '../../../../data/USREC.json';
+import { since, recessionRanges } from '../../../../lib/series.js';
+
+export const FROM = '2000-01-01';
+export const recessions = recessionRanges(since(usrec.points, FROM));
+
+## What it is
+
+Commodities are "basic goods such as wheat, gold, oil and cattle" ([FINRA](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)). FINRA groups them into four kinds:
+
+- **Metals**, such as copper, gold and silver.
+- **Energy**, such as crude oil and natural gas.
+- **Agricultural** goods, such as wheat and coffee.
+- **Livestock and meat**, such as pork and cattle.
+
+Gold also has [its own page](/Macro-Investing-Textbook/part-3-assets/asset-classes/gold/), because investors treat it differently.
+
+## How investors own them
+
+Few investors store barrels of oil. Most invest through **futures contracts**, "legally binding agreements to buy or sell a particular commodity at a future date", or through funds and exchange-traded products ([FINRA](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)).
+
+## Why prices swing
+
+Prices are set by supply and demand. They can be highly volatile, and they can jump on political events, pandemics and the weather ([FINRA](https://www.finra.org/investors/investing/investment-products/futures-and-commodities)).
+
+## Through the business cycle
+
+<AssetCycleTable asset="commodities" />
+
+Oil and other commodities were the strongest asset late in the cycle ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fidelity/PAS-business-cycle.pdf)), the same phase in which energy stocks led ([Fidelity](https://www.fidelity.com/viewpoints/investing-ideas/sector-investing-business-cycle)). In recessions, demand collapses.
+
+<Chart client:visible title="The price of oil since 2000" units="$ per barrel" xLabel="Year" source="U.S. Energy Information Administration via FRED; recessions: NBER" asOf={oil.as_of}
+  note="Monthly average price of WTI crude. Shaded: US recessions."
+  lines={[{ label: 'WTI crude oil', points: since(oil.points, FROM) }]}
+  ranges={recessions} />
+
+Oil fell from $133 a barrel in July 2008 to $39 in February 2009, and from $58 in January 2020 to $17 in April 2020 (monthly averages).
+
+## Key takeaways
+
+- Commodities are **basic goods**: metals, energy, farm goods and livestock. Most investors own them through **futures or funds**.
+- Prices follow **supply and demand** and can swing wildly on politics, pandemics and the weather.
+- Commodities were the **strongest asset late in the cycle**, and oil **collapsed in recessions**.

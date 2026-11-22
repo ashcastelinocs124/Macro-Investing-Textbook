@@ -130,3 +130,43 @@ starlight-toc a[aria-current='true'] { color: var(--sl-color-accent); border-inl
 
 /* Light mode: white text on bright orange is too faint, so primary buttons use the accessible link orange. */
 :root[data-theme='light'] .sl-link-button.primary { background: var(--macro-link); border-color: var(--macro-link); }
+
+/* Business cycle explorer (CycleAssets): lead / mixed / lag chips, with a text label so colour is never the only signal */
+.cycle-assets { --lead: #4ade80; --lead-bg: rgb(74 222 128 / 0.12); --lead-bg2: rgb(74 222 128 / 0.28); --lag: #f87171; --lag-bg: rgb(248 113 113 / 0.12); --lag-bg2: rgb(248 113 113 / 0.28); --mixed: #cbd5e1; --mixed-bg: rgb(203 213 225 / 0.08); }
+:root[data-theme='light'] .cycle-assets { --lead: #15803d; --lead-bg: #dcfce7; --lead-bg2: #bbf7d0; --lag: #b91c1c; --lag-bg: #fee2e2; --lag-bg2: #fecaca; --mixed: #475569; --mixed-bg: #f1f5f9; }
+.cycle-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cycle-curve { display: block; width: 100%; height: auto; margin: 0.5rem 0 0.25rem; }
+.cycle-curve .trend { stroke: var(--macro-widget-border); stroke-dasharray: 4 4; }
+.cycle-curve g { cursor: pointer; }
+.cycle-curve .seg { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 3; stroke-linecap: round; }
+.cycle-curve text { fill: var(--sl-color-gray-3); font-size: 13px; }
+.cycle-curve .on .seg { stroke: var(--sl-color-accent); stroke-width: 6; }
+.cycle-curve .on text { fill: var(--macro-link); font-weight: 700; }
+.cycle-econ { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.cycle-econ div, .cycle-sectors div { border: 1px solid var(--macro-widget-border); border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+.cycle-econ b, .cycle-sectors b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem; }
+.cycle-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.4rem; }
+.cycle-table th, .cycle-table td { text-align: start; vertical-align: top; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--macro-widget-border); }
+.cycle-table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sl-color-gray-3); }
+.cycle-table tbody th { white-space: nowrap; }
+.cycle-assets .chip { display: inline-block; border-radius: 999px; padding: 0 0.6rem; font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
+.cycle-assets .chip.lead, .cycle-sectors b.lead { color: var(--lead); } .cycle-assets .chip.lead { background: var(--lead-bg); }
+.cycle-assets .chip.lag, .cycle-sectors b.lag { color: var(--lag); } .cycle-assets .chip.lag { background: var(--lag-bg); }
+.cycle-assets .chip.mixed { color: var(--mixed); background: var(--mixed-bg); }
+.cycle-sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+/* Stock sector cards (SectorCards.astro): groups of cards, each with macro-exposure chips and a strip for the four phases. */
+.sectors h4 { margin: 1rem 0 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.sectors .sector-blurb { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--sl-color-gray-3); }
+.sector-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.sector-cards > li { display: flex; flex-direction: column; border: 1px solid var(--macro-widget-border); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.85rem; }
+.sector-cards strong { font-size: 0.95rem; }
+.sector-holds { margin: 0 0 0.4rem; line-height: 1.4; color: var(--sl-color-gray-3); }
+.sector-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0.5rem; }
+.sector-strip { list-style: none; padding: 0; margin: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; text-align: center; font-weight: 700; font-size: 0.8rem; line-height: 1.3; }
+.sector-strip li { border-radius: 4px; padding: 0.1rem 0; color: var(--sl-color-gray-4); }
+.sector-strip small { display: block; font-size: 0.65rem; font-weight: 400; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.sector-strip .up2 { color: var(--lead); background: var(--lead-bg2); } .sector-strip .up1 { color: var(--lead); background: var(--lead-bg); }
+.sector-strip .down2 { color: var(--lag); background: var(--lag-bg2); } .sector-strip .down1 { color: var(--lag); background: var(--lag-bg); }
+.sector-legend { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--sl-color-gray-3); }
+/* The curve scales down on phones, so draw its labels larger in SVG units to stay readable (about 12px on screen). */
+@media (max-width: 40rem) { .cycle-table tbody th { white-space: normal; } .cycle-curve text { font-size: 24px; } }

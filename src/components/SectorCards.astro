@@ -1,0 +1,59 @@
+---
+// The 11 stock sectors as cards in Fidelity's groups: what each holds, what moves it, and how it did in each phase. Static: no client JS.
+import { SECTORS, SECTOR_GROUPS, PHASES, SOURCES } from '../lib/cycle-assets.js';
+
+const MARKS = {
+	2: ['++', 'up2', 'consistently beat the market'],
+	1: ['+', 'up1', 'beat the market, less consistently'],
+	0: ['·', 'flat', 'no clear pattern'],
+	'-1': ['−', 'down1', 'lagged the market, less consistently'],
+	'-2': ['−−', 'down2', 'consistently lagged the market'],
+};
+const SHORT = ['Early', 'Mid', 'Late', 'Rec.']; // "Recession" doesn't fit a quarter of a card
+const { fidelitySectorGrid: grid, fidelityInflation: infl, fidelityDefinitions: defs, salesAbroad: abroad, gics } = SOURCES;
+---
+
+<div class="not-content">
+	<div class="macro-widget cycle-assets sectors">
+		<h3>The 11 sectors and what moves them</h3>
+		<p class="sub">Grouped the way Fidelity groups them. The chips name the macro forces each sector is most exposed to.</p>
+		{SECTOR_GROUPS.map(([id, name, blurb]) => (
+			<>
+				<h4>{name}</h4>
+				<p class="sector-blurb">{blurb}</p>
+				<ul class="sector-cards">
+					{SECTORS.filter((s) => s.group === id).map((s) => (
+						<li>
+							<strong>{s.name}</strong>
+							<p class="sector-holds">{s.holds}</p>
+							<p class="sector-chips">
+								{s.rates && <span class="chip mixed">Interest rates</span>}
+								{s.inflation === 'held' && <span class="chip lead">Inflation: held up</span>}
+								{s.inflation === 'squeezed' && <span class="chip lag">Inflation: squeezed</span>}
+								{s.commodities && <span class="chip mixed">Commodity prices</span>}
+								<span class="chip mixed">Sales abroad {s.abroad}%</span>
+							</p>
+							<ol class="sector-strip">
+								{s.cycle.map((v, i) => {
+									const [sym, cls, words] = MARKS[v];
+									return (
+										<li class={cls}>
+											<small aria-hidden="true">{SHORT[i]}</small>
+											<span aria-hidden="true">{sym}</span>
+											<span class="sr-only">{PHASES[i].name}: {words}</span>
+										</li>
+									);
+								})}
+							</ol>
+						</li>
+					))}
+				</ul>
+			</>
+		))}
+		<p class="sector-legend">
+			<b>Phases:</b> how each sector did against the whole US market in each phase of the business cycle, 1962–2020. ++ consistently better, + better but less consistently, · no clear pattern, − and −− likewise worse (<a href={grid.url}>{grid.label}</a>).{' '}
+			<b>Interest rates</b> and the groups: <a href={grid.url}>{grid.label}</a>. <b>Inflation:</b> <a href={infl.url}>{infl.label}</a> and <a href={grid.url}>{grid.label}</a>. <b>Commodity prices:</b> energy and materials companies produce or process commodities (<a href={defs.url}>{defs.label}</a>).{' '}
+			<b>Sales abroad:</b> share of revenue from outside North America for the sector's S&amp;P 500 companies (<a href={abroad.url}>{abroad.label}</a>). What each sector holds: <a href={gics.url}>{gics.label}</a>.
+		</p>
+	</div>
+</div>

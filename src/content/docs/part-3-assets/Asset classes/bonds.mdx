@@ -1,0 +1,60 @@
+---
+title: Bonds
+description: "Lending to a government or company: how bonds pay, interest rate and credit risk, and how bonds behave through the business cycle."
+draft: false
+sidebar:
+  order: 2
+---
+import AssetCycleTable from '../../../../components/AssetCycleTable.astro';
+import Chart from '../../../../components/Chart.tsx';
+import gs10 from '../../../../data/GS10.json';
+import baa from '../../../../data/BAA10YM.json';
+import usrec from '../../../../data/USREC.json';
+import { since, recessionRanges } from '../../../../lib/series.js';
+
+export const FROM = '2000-01-01';
+export const recessions = recessionRanges(since(usrec.points, FROM));
+
+## What it is
+
+A **[bond](/Macro-Investing-Textbook/glossary/#government-bond)** is a loan. The issuer, a government or a company, borrows from the investor, pays interest (usually twice a year), and repays the face value when the bond matures ([FINRA](https://www.finra.org/investors/investing/investment-products/bonds)). Chapter 5 explains [how governments sell their bonds](/Macro-Investing-Textbook/part-2-policy/05-fiscal-policy/#how-governments-fund-their-debt).
+
+The SEC says bonds are "generally less volatile than stocks but offer more modest returns" ([SEC](https://www.sec.gov/about/reports-publications/investorpubsassetallocationhtm)).
+
+## The two main risks
+
+- **Interest rate risk.** "When interest rates rise, bond prices generally fall" ([FINRA](https://www.finra.org/investors/investing/investment-products/bonds)). The reverse also holds: when rates fall, existing bonds with their higher fixed interest become worth more.
+- **Credit risk.** The issuer may fail to pay. **Investment-grade** bonds are rated relatively safe (BBB or better at S&P). **High-yield**, or "junk", bonds carry a higher risk of default, so they pay higher yields ([FINRA](https://www.finra.org/investors/investing/investment-products/bonds)). The extra yield a company pays over a government bond is the **[credit spread](/Macro-Investing-Textbook/glossary/#credit-spread)**.
+
+The rates on government bonds of different lengths, from months to decades, form the **[yield curve](/Macro-Investing-Textbook/glossary/#yield-curve)**.
+
+## Through the business cycle
+
+<AssetCycleTable asset="bonds" />
+
+<AssetCycleTable asset="highYield" />
+
+- **Government and high-quality bonds** have been the strongest asset in recessions. Investment-grade bonds have often beaten stocks then ([Fidelity](https://www.fidelity.com/viewpoints/investing-ideas/sector-investing-business-cycle)). In a recession the central bank cuts rates, so bond yields fall and the prices of existing bonds rise.
+- **The yield curve** tends to flatten or invert in the late phase ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fidelity/PAS-business-cycle.pdf)). [Chapter 2](/Macro-Investing-Textbook/part-1-economy/02-growth-inflation-cycle/) shows it inverted before each of the four US recessions since 1985.
+- **High-yield bonds** did well early in the cycle, were the weakest asset late in it, and fell in recessions ([Fidelity](https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/fidelity/PAS-business-cycle.pdf)), when credit spreads widen as defaults look more likely.
+
+<Chart client:visible title="The 10-year US Treasury yield since 2000" units="%" xLabel="Year" source="Federal Reserve via FRED; recessions: NBER" asOf={gs10.as_of}
+  note="Shaded: US recessions. When yields fall, the prices of existing bonds rise."
+  lines={[{ label: '10-year Treasury yield', points: since(gs10.points, FROM) }]}
+  ranges={recessions} />
+
+The 10-year yield fell from 4.10% in December 2007 to 2.42% in December 2008, and from 1.76% in January 2020 to 0.65% in August 2020. Each fall meant rising prices for the bonds investors already held.
+
+<Chart client:visible title="The credit spread: Baa corporate yield minus 10-year Treasury" units="% points" xLabel="Year" source="Moody's and Federal Reserve via FRED; recessions: NBER" asOf={baa.as_of}
+  note="Shaded: US recessions. A wider spread means lenders demand more to lend to companies."
+  lines={[{ label: 'Credit spread', points: since(baa.points, FROM) }]}
+  ranges={recessions} />
+
+The spread jumped from 1.6 points in June 2007 to 6.0 in December 2008, and from 2.0 to 3.4 between January and March 2020. Lower-rated companies had to pay much more to borrow just as their profits fell, which is why high-yield bonds lag in recessions.
+
+## Key takeaways
+
+- A bond is a **loan** that pays interest and returns its face value at maturity.
+- **Interest rate risk**: prices fall when rates rise, and rise when rates fall. **Credit risk**: the issuer may not pay, which is why high-yield bonds pay more.
+- **Government and high-quality bonds** have held up best in recessions, as central banks cut rates.
+- **High-yield bonds** did well early in the cycle but lagged late and in recessions, when credit spreads widen.

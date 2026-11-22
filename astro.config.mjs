@@ -35,7 +35,20 @@ export default defineConfig({
 						'part-2-policy/05-fiscal-policy',
 					],
 				},
-				{ label: 'Part III · The asset classes', items: [{ autogenerate: { directory: 'part-3-assets' } }] },
+				{
+					label: 'Part III · The asset classes',
+					// Listed by hand so the asset-class pages nest under chapter 6 (same pattern as Part II).
+					items: [
+						'part-3-assets',
+						{
+							label: 'The business cycle and the asset classes',
+							items: [
+								{ label: 'Overview', slug: 'part-3-assets/06-business-cycle-assets' },
+								{ autogenerate: { directory: 'part-3-assets/Asset classes' } },
+							],
+						},
+					],
+				},
 				{ label: 'Part IV · The global system', items: [{ autogenerate: { directory: 'part-4-global' } }] },
 				{ label: 'Part V · Doing macro', items: [{ autogenerate: { directory: 'part-5-practice' } }] },
 				{ label: 'Glossary', slug: 'glossary' },

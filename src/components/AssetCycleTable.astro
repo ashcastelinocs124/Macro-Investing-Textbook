@@ -1,0 +1,34 @@
+---
+// One asset class across the four phases, from the same data as the CycleAssets widget. Static: no client JS.
+import { PHASES, ASSETS, RATINGS, SOURCES } from '../lib/cycle-assets.js';
+
+interface Props { asset: string }
+const { asset } = Astro.props;
+const label = ASSETS.find(([key]) => key === asset)?.[1];
+if (!label) throw new Error(`Unknown asset class: ${asset}`);
+---
+
+<div class="not-content">
+	<div class="macro-widget cycle-assets">
+		<h3>{label} in each phase of the cycle</h3>
+		<p class="sub">Rules of thumb from history, not a forecast. Try every asset at once in the <a href="/Macro-Investing-Textbook/part-3-assets/06-business-cycle-assets/#try-it">phase explorer</a>.</p>
+		<table class="cycle-table">
+			<thead>
+				<tr><th scope="col">Phase</th><th scope="col">Tended to</th><th scope="col">Why</th></tr>
+			</thead>
+			<tbody>
+				{PHASES.map((p) => {
+					const a = p.assets[asset];
+					const src = SOURCES[a.source];
+					return (
+						<tr>
+							<th scope="row">{p.name}</th>
+							<td><span class={`chip ${a.rating}`}>{RATINGS[a.rating]}</span></td>
+							<td>{a.why} <a href={src.url}>({src.label})</a></td>
+						</tr>
+					);
+				})}
+			</tbody>
+		</table>
+	</div>
+</div>
